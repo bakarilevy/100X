@@ -1,0 +1,48 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@binyyds/lmsr-calculator": "^1.0.9",
+    "@chainlink/contracts": "^1.5.0",
+    "@chainlink/local": "0.2.2",
+    "@faker-js/faker": "^10.3.0",
+    "@openzeppelin/contracts": "^5.4.0",
+    "@openzeppelin/contracts-upgradeable": "^5.4.0",
+    "@openzeppelin/hardhat-upgrades": "^3.9.1",
+    "@supabase/supabase-js": "^2.90.1",
+    "@wagmi/core": "^3.4.0",
+    "bcryptjs": "^3.0.3",
+    "big.js": "^7.0.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "decimal.js": "10.4.3",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.1",
+    "ethers": "^6.16.0",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "ioredis": "^5.9.2",
+    "jsonwebtoken": "^9.0.3",
+    "pokersolver": "^2.1.4",
+    "postgres": "^3.4.8",
+    "viem": "^2.44.1",
+    "wagmi": "^3.3.2",
+    "ws": "^8.19.0",
+    "zod": "^4.3.5"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.0.0",
+    "drizzle-kit": "^0.31.9",
+    "hardhat": "^2.22.16"
+  }
+}

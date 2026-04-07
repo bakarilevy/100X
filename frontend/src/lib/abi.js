@@ -1,0 +1,300 @@
+export const erc20ABI = [
+  {
+    constant: true,
+    inputs: [{ name: '_owner', type: 'address' }],
+    name: 'balanceOf',
+    outputs: [{ name: 'balance', type: 'uint256' }],
+    type: 'function',
+  },
+  {
+    constant: true,
+    inputs: [],
+    name: 'totalSupply',
+    outputs: [{ name: 'supply', type: 'uint256' }],
+    type: 'function',
+  },
+  {
+    constant: true,
+    inputs: [{ name: '_owner', type: 'address' }, { name: '_spender', type: 'address' }],
+    name: 'allowance',
+    outputs: [{ name: '', type: 'uint256' }],
+    type: 'function',
+  },
+  {
+    constant: false,
+    inputs: [{ name: '_spender', type: 'address' }, { name: '_value', type: 'uint256' }],
+    name: 'approve',
+    outputs: [{ name: '', type: 'bool' }],
+    type: 'function',
+  },
+  {
+    constant: true,
+    inputs: [],
+    name: 'decimals',
+    outputs: [{ name: '', type: 'uint8' }],
+    type: 'function',
+  },
+  {
+    constant: false,
+    inputs: [{ name: 'to', type: 'address' }, { name: 'amount', type: 'uint256' }],
+    name: 'transfer',
+    outputs: [{ name: '', type: 'bool' }],
+    type: 'function',
+  },
+  {
+    constant: true,
+    inputs: [],
+    name: 'symbol',
+    outputs: [{ name: '', type: 'string' }],
+    type: 'function',
+  },
+];
+
+export const xUSDABI = [
+  ...erc20ABI,
+  {
+    constant: false,
+    inputs: [{ name: 'to', type: 'address' }, { name: 'amount', type: 'uint256' }],
+    name: 'mint',
+    outputs: [],
+    type: 'function',
+  },
+  {
+    constant: false,
+    inputs: [{ name: 'amount', type: 'uint256' }],
+    name: 'burn',
+    outputs: [],
+    type: 'function',
+  },
+];
+
+export const CDPEngineABI = [
+  {
+    constant: true,
+    inputs: [{ name: '', type: 'address' }, { name: '', type: 'address' }],
+    name: 's_collateralDeposited',
+    outputs: [{ name: '', type: 'uint256' }],
+    type: 'function',
+  },
+  {
+    constant: true,
+    inputs: [{ name: '', type: 'address' }],
+    name: 's_XUSDMinted',
+    outputs: [{ name: '', type: 'uint256' }],
+    type: 'function',
+  },
+  {
+    constant: true,
+    inputs: [{ name: 'user', type: 'address' }],
+    name: 'getHealthFactor',
+    outputs: [{ name: '', type: 'uint256' }],
+    type: 'function',
+  },
+  {
+    constant: true,
+    inputs: [],
+    name: 'getFeeBasisPoints',
+    outputs: [{ name: '', type: 'uint256' }],
+    type: 'function',
+  },
+  {
+    constant: false,
+    inputs: [{ name: 'tokenCollateralAddress', type: 'address' }, { name: 'amountCollateral', type: 'uint256' }, { name: 'amountToMint', type: 'uint256' }],
+    name: 'depositCollateralAndMintxUSD',
+    outputs: [],
+    type: 'function',
+  },
+  {
+    constant: false,
+    inputs: [{ name: 'tokenCollateralAddress', type: 'address' }, { name: 'amountCollateral', type: 'uint256' }, { name: 'amountToBurn', type: 'uint256' }],
+    name: 'redeemCollateralForxUSD',
+    outputs: [],
+    type: 'function',
+  },
+  {
+    constant: true,
+    inputs: [
+      { name: 'token', type: 'address' },
+      { name: 'amount', type: 'uint256' }
+    ],
+    name: 'getUSDValue',
+    outputs: [{ name: '', type: 'uint256' }],
+    type: 'function',
+  },
+  {
+    constant: true,
+    inputs: [{ name: 'user', type: 'address' }],
+    name: 'getAccountCollateralValue',
+    outputs: [{ name: '', type: 'uint256' }],
+    type: 'function',
+  },
+];
+
+export const xLendABI = [
+
+  {
+    inputs: [{ internalType: 'uint256', name: '', type: 'uint256' }],
+    name: 'requests',
+    outputs: [
+      { internalType: 'address', name: 'borrower', type: 'address' },
+      { internalType: 'address', name: 'collateralToken', type: 'address' },
+      { internalType: 'uint256', name: 'collateralAmount', type: 'uint256' },
+      { internalType: 'uint256', name: 'minimumDuration', type: 'uint256' },
+    ],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [{ internalType: 'uint256', name: '', type: 'uint256' }],
+    name: 'offers',
+    outputs: [
+      { internalType: 'uint256', name: 'requestId', type: 'uint256' },
+      { internalType: 'address', name: 'lender', type: 'address' },
+      { internalType: 'uint256', name: 'loanAmount', type: 'uint256' },
+      { internalType: 'uint256', name: 'rate', type: 'uint256' },
+    ],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [{ internalType: 'uint256', name: '', type: 'uint256' }],
+    name: 'loans',
+    outputs: [
+      { internalType: 'address', name: 'borrower', type: 'address' },
+      { internalType: 'address', name: 'lender', type: 'address' },
+      { internalType: 'address', name: 'collateralToken', type: 'address' },
+      { internalType: 'uint256', name: 'collateralAmount', type: 'uint256' },
+      { internalType: 'uint256', name: 'loanAmount', type: 'uint256' },
+      { internalType: 'uint256', name: 'rate', type: 'uint256' },
+      { internalType: 'uint256', name: 'startTime', type: 'uint256' },
+      { internalType: 'uint256', name: 'minimumDuration', type: 'uint256' },
+      { internalType: 'uint256', name: 'callTime', type: 'uint256' },
+    ],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [{ internalType: 'address', name: '', type: 'address' }],
+    name: 'isCollateralToken',
+    outputs: [{ internalType: 'bool', name: '', type: 'bool' }],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [],
+    name: 'nextRequestId',
+    outputs: [{ internalType: 'uint256', name: '', type: 'uint256' }],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [],
+    name: 'nextOfferId',
+    outputs: [{ internalType: 'uint256', name: '', type: 'uint256' }],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [],
+    name: 'nextLoanId',
+    outputs: [{ internalType: 'uint256', name: '', type: 'uint256' }],
+    stateMutability: 'view',
+    type: 'function',
+  },
+  {
+    inputs: [{ internalType: 'uint256', name: 'loanId', type: 'uint256' }, { internalType: 'uint256', name: 'paybackTime', type: 'uint256' }],
+    name: 'getAmountOwed',
+    outputs: [{ internalType: 'uint256', name: '', type: 'uint256' }],
+    stateMutability: 'view',
+    type: 'function',
+  },
+
+  {
+    inputs: [
+      { internalType: 'address', name: 'collateralToken', type: 'address' },
+      { internalType: 'uint256', name: 'collateralAmount', type: 'uint256' },
+      { internalType: 'uint256', name: 'minimumDuration', type: 'uint256' },
+    ],
+    name: 'request',
+    outputs: [{ internalType: 'uint256', name: '', type: 'uint256' }],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [{ internalType: 'uint256', name: 'requestId', type: 'uint256' }],
+    name: 'cancelRequest',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [
+      { internalType: 'uint256', name: 'requestId', type: 'uint256' },
+      { internalType: 'uint256', name: 'loanAmount', type: 'uint256' },
+      { internalType: 'uint256', name: 'rate', type: 'uint256' },
+    ],
+    name: 'offer',
+    outputs: [{ internalType: 'uint256', name: '', type: 'uint256' }],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [{ internalType: 'uint256', name: 'offerId', type: 'uint256' }],
+    name: 'cancelOffer',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [{ internalType: 'uint256', name: 'offerId', type: 'uint256' }],
+    name: 'accept',
+    outputs: [{ internalType: 'uint256', name: '', type: 'uint256' }],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [{ internalType: 'uint256', name: 'loanId', type: 'uint256' }],
+    name: 'call',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [
+      { internalType: 'uint256', name: 'loanId', type: 'uint256' },
+      { internalType: 'uint256', name: 'repayTimestamp', type: 'uint256' },
+    ],
+    name: 'repay',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [
+      { internalType: 'uint256', name: 'loanId', type: 'uint256' },
+      { internalType: 'uint256', name: 'newRate', type: 'uint256' },
+    ],
+    name: 'transfer',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  {
+    inputs: [{ internalType: 'uint256', name: 'loanId', type: 'uint256' }],
+    name: 'reclaim',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+  // Admin Only
+  {
+    inputs: [
+      { internalType: 'address', name: 'token', type: 'address' },
+      { internalType: 'bool', name: 'whitelisted', type: 'bool' },
+    ],
+    name: 'setCollateralToken',
+    outputs: [],
+    stateMutability: 'nonpayable',
+    type: 'function',
+  },
+];

@@ -1,0 +1,112 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "MockV3Aggregator",
+  "sourceName": "contracts/mocks/MockV3Aggregator.sol",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint8",
+          "name": "_decimals",
+          "type": "uint8"
+        },
+        {
+          "internalType": "int256",
+          "name": "_initialAnswer",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "decimals",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestAnswer",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestRoundData",
+      "outputs": [
+        {
+          "internalType": "uint80",
+          "name": "roundId",
+          "type": "uint80"
+        },
+        {
+          "internalType": "int256",
+          "name": "answer",
+          "type": "int256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "startedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "updatedAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint80",
+          "name": "answeredInRound",
+          "type": "uint80"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "latestTimestamp",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int256",
+          "name": "_newAnswer",
+          "type": "int256"
+        }
+      ],
+      "name": "updateAnswer",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600f57600080fd5b506040516101b53803806101b5833981016040819052602c91604c565b6000805460ff191660ff939093169290921790915560015542600255607e565b60008060408385031215605e57600080fd5b825160ff81168114606e57600080fd5b6020939093015192949293505050565b6101288061008d6000396000f3fe6080604052348015600f57600080fd5b506004361060505760003560e01c8063313ce56714605557806350d25bcd1460785780638205bf6a14608d578063a87a20ce146095578063feaf968c1460ab575b600080fd5b60005460619060ff1681565b60405160ff90911681526020015b60405180910390f35b608060015481565b604051908152602001606f565b608060025481565b60a960a036600460da565b60015542600255565b005b6001546040805160008082526020820193909352908101829052426060820152608081019190915260a001606f565b60006020828403121560eb57600080fd5b503591905056fea26469706673582212208021405cb238a6d21dd238e6d325de5df47c1c3999e9966097585eb35870088e64736f6c634300081b0033",
+  "deployedBytecode": "0x6080604052348015600f57600080fd5b506004361060505760003560e01c8063313ce56714605557806350d25bcd1460785780638205bf6a14608d578063a87a20ce146095578063feaf968c1460ab575b600080fd5b60005460619060ff1681565b60405160ff90911681526020015b60405180910390f35b608060015481565b604051908152602001606f565b608060025481565b60a960a036600460da565b60015542600255565b005b6001546040805160008082526020820193909352908101829052426060820152608081019190915260a001606f565b60006020828403121560eb57600080fd5b503591905056fea26469706673582212208021405cb238a6d21dd238e6d325de5df47c1c3999e9966097585eb35870088e64736f6c634300081b0033",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}
